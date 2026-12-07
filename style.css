@@ -301,3 +301,43 @@ footer small {
   overflow-wrap: anywhere;
 }
 
+/* OFFLINE SSC LEARNING */
+
+#subjects select {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 10px;
+  font: inherit;
+}
+
+#offlineChapterArea,
+#offlineLessonArea {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #333;
+  border-radius: 12px;
+  background: #080808;
+  overflow-wrap: anywhere;
+}
+
+.chapter-button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  text-align: left;
+  color: #fff;
+  background: #151515;
+  border: 1px solid #444;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.chapter-button:active {
+  background: #333;
+}
+
