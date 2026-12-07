@@ -102,6 +102,33 @@ if ("serviceWorker" in navigator) {
       });
   });
 }
+
+  // AI Teacher interface - initial interaction
+  const askButton = document.getElementById("askButton");
+  const questionInput = document.getElementById("questionInput");
+  const subjectSelect = document.getElementById("subjectSelect");
+  const languageSelect = document.getElementById("languageSelect");
+  const answerArea = document.getElementById("answerArea");
+
+  if (askButton && questionInput && answerArea) {
+    askButton.addEventListener("click", () => {
+      const question = questionInput.value.trim();
+      const subject = subjectSelect.value;
+      const language = languageSelect.value;
+
+      if (!question) {
+        answerArea.textContent = "Please type your question first.";
+        return;
+      }
+
+      answerArea.textContent =
+        "Your question has been received.\n\n" +
+        "Subject: " + subject + "\n" +
+        "Language: " + language + "\n\n" +
+        "AI answer engine is not connected yet. This is a demonstration response.";
+    });
+  }
+
   console.info("Vruksham AI initialized successfully.");
 
 });
