@@ -78,10 +78,40 @@
       </div>
     </section>
 
-    <section id="chat" class="placeholder-section">
-      <h2>AI Teacher</h2>
-      <p>Your personalised tutor will be connected in a later development phase.</p>
-    </section>
+    
+<section id="chat" class="placeholder-section">
+  <h2>Vruksham AI Teacher</h2>
+  <p>Your Telangana SSC Class 10 learning assistant.</p>
+
+  <label for="subjectSelect">Choose your subject</label>
+  <select id="subjectSelect">
+    <option value="Mathematics">Mathematics</option>
+    <option value="Physical Science">Physical Science</option>
+    <option value="Biological Science">Biological Science</option>
+    <option value="Social Studies">Social Studies</option>
+    <option value="English">English</option>
+    <option value="Telugu">Telugu</option>
+    <option value="Hindi">Hindi</option>
+  </select>
+
+  <label for="languageSelect">Answer language</label>
+  <select id="languageSelect">
+    <option value="English">English</option>
+    <option value="Telugu">తెలుగు</option>
+    <option value="Hindi">हिन्दी</option>
+  </select>
+
+  <label for="questionInput">Ask your question</label>
+  <textarea id="questionInput" rows="4"
+    placeholder="Type your SSC question here..."></textarea>
+
+  <button type="button" id="askButton">Ask Vruksham AI</button>
+
+  <div id="answerArea" aria-live="polite">
+    <p>Your answer will appear here.</p>
+  </div>
+</section>
+    
    
     <section id="subjects" class="placeholder-section">
       <h2>SSC Subjects</h2>
