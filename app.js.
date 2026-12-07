@@ -129,6 +129,52 @@ if ("serviceWorker" in navigator) {
     });
   }
 
+  // Offline SSC learning interface
+  const offlineSubject = document.getElementById("offlineSubject");
+  const offlineChapterArea = document.getElementById("offlineChapterArea");
+  const offlineLessonArea = document.getElementById("offlineLessonArea");
+
+  const offlineLessons = {
+    "Mathematics": ["Real Numbers", "Polynomials", "Pair of Linear Equations"],
+    "Physical Science": ["Reflection of Light", "Chemical Reactions", "Electric Current"],
+    "Biological Science": ["Nutrition", "Respiration", "Transportation"],
+    "Social Studies": ["India: Relief Features", "Ideas of Development", "Production and Employment"],
+    "English": ["Reading Skills", "Grammar", "Writing Skills"],
+    "Telugu": ["పాఠాలు", "వ్యాకరణం", "రచనా నైపుణ్యాలు"],
+    "Hindi": ["पाठ", "व्याकरण", "लेखन कौशल"]
+  };
+
+  if (offlineSubject && offlineChapterArea && offlineLessonArea) {
+    offlineSubject.addEventListener("change", () => {
+      const subject = offlineSubject.value;
+      offlineChapterArea.replaceChildren();
+      offlineLessonArea.textContent = "Select a chapter to view its learning information.";
+
+      if (!subject) {
+        offlineChapterArea.textContent = "Please select a subject.";
+        return;
+      }
+
+      const heading = document.createElement("h3");
+      heading.textContent = subject + " chapters";
+      offlineChapterArea.appendChild(heading);
+
+      offlineLessons[subject].forEach(chapter => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = chapter;
+        button.className = "chapter-button";
+
+        button.addEventListener("click", () => {
+          offlineLessonArea.textContent =
+            chapter + " — Lesson notes will be added after curriculum verification.";
+        });
+
+        offlineChapterArea.appendChild(button);
+      });
+    });
+  }
+
   console.info("Vruksham AI initialized successfully.");
 
 });
