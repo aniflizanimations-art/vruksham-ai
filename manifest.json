@@ -1,0 +1,26 @@
+
+{
+  "id": "./",
+  "name": "Vruksham AI",
+  "short_name": "Vruksham",
+  "description": "Your personal Telangana Class 10 SSC AI tutor.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "en",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/tree.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
