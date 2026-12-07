@@ -135,13 +135,47 @@ if ("serviceWorker" in navigator) {
   const offlineLessonArea = document.getElementById("offlineLessonArea");
 
   const offlineLessons = {
-    "Mathematics": ["Real Numbers", "Polynomials", "Pair of Linear Equations"],
-    "Physical Science": ["Reflection of Light", "Chemical Reactions", "Electric Current"],
-    "Biological Science": ["Nutrition", "Respiration", "Transportation"],
-    "Social Studies": ["India: Relief Features", "Ideas of Development", "Production and Employment"],
-    "English": ["Reading Skills", "Grammar", "Writing Skills"],
-    "Telugu": ["పాఠాలు", "వ్యాకరణం", "రచనా నైపుణ్యాలు"],
-    "Hindi": ["पाठ", "व्याकरण", "लेखन कौशल"]
+    "Mathematics": {
+      "Real Numbers": "Real numbers include rational and irrational numbers. Rational numbers can be expressed as p/q, where q is not zero.",
+      "Polynomials": "A polynomial is an algebraic expression containing variables and coefficients with non-negative integer powers.",
+      "Pair of Linear Equations": "A pair of linear equations contains two equations with two variables. Their solution is the common value satisfying both equations."
+    },
+
+    "Physical Science": {
+      "Reflection of Light": "Reflection is the bouncing back of light when it strikes a surface. The angle of incidence equals the angle of reflection.",
+      "Chemical Reactions": "A chemical reaction is a process in which reactants change into new substances called products.",
+      "Electric Current": "Electric current is the rate of flow of electric charge. Formula: I = Q/t. SI unit: ampere."
+    },
+
+    "Biological Science": {
+      "Nutrition": "Nutrition is the process by which organisms obtain and use food for energy, growth and repair.",
+      "Respiration": "Respiration is the process of releasing energy from food inside living cells.",
+      "Transportation": "Transportation is the movement of materials such as water, minerals and food within living organisms."
+    },
+
+    "Social Studies": {
+      "India: Relief Features": "India has diverse physical features, including mountains, plains, plateaus, deserts and coastal regions.",
+      "Ideas of Development": "Development involves improving people's quality of life through income, education, health and other opportunities.",
+      "Production and Employment": "Production is the process of creating goods and services. Employment involves work performed to earn income."
+    },
+
+    "English": {
+      "Reading Skills": "Reading skills include understanding the main idea, identifying details and interpreting information.",
+      "Grammar": "Grammar is the system of rules governing how words are formed and combined into sentences.",
+      "Writing Skills": "Good writing requires clear ideas, correct grammar, suitable vocabulary and organised paragraphs."
+    },
+
+    "Telugu": {
+      "పాఠాలు": "తెలుగు పాఠాలను చదివి భావం, ప్రధాన అంశాలు, రచయిత ఉద్దేశాన్ని అర్థం చేసుకోవాలి.",
+      "వ్యాకరణం": "వ్యాకరణం భాషను సరిగ్గా మాట్లాడటానికి, రాయటానికి అవసరమైన నియమాలను వివరిస్తుంది.",
+      "రచనా నైపుణ్యాలు": "స్పష్టమైన భావాలతో, సరైన పదాలతో, క్రమబద్ధంగా రాయడం రచనా నైపుణ్యం."
+    },
+
+    "Hindi": {
+      "पाठ": "पाठ को ध्यान से पढ़कर उसका मुख्य भाव और महत्वपूर्ण विचार समझें।",
+      "व्याकरण": "व्याकरण भाषा को सही ढंग से बोलने और लिखने के नियम सिखाता है।",
+      "लेखन कौशल": "स्पष्ट विचारों और सही भाषा में व्यवस्थित रूप से लिखना लेखन कौशल है।"
+    }
   };
 
   if (offlineSubject && offlineChapterArea && offlineLessonArea) {
@@ -166,9 +200,16 @@ if ("serviceWorker" in navigator) {
         button.className = "chapter-button";
 
         button.addEventListener("click", () => {
-          offlineLessonArea.textContent =
-            chapter + " — Lesson notes will be added after curriculum verification.";
-        });
+          offlineLessonArea.replaceChildren();
+
+const lessonTitle = document.createElement("h3");
+lessonTitle.textContent = chapter;
+
+const lessonNotes = document.createElement("p");
+lessonNotes.textContent = offlineLessons[subject][chapter];
+
+offlineLessonArea.appendChild(lessonTitle);
+offlineLessonArea.appendChild(lessonNotes);
 
         offlineChapterArea.appendChild(button);
       });
