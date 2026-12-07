@@ -1,0 +1,96 @@
+
+"use strict";
+
+// VRUKSHAM AI - Main application controller
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // Application configuration
+  const APP = {
+    name: "Vruksham AI",
+    board: "Telangana SSC",
+    academicYear: "2026-27",
+    subjects: [
+      "Mathematics",
+      "Physical Science",
+      "Biological Science",
+      "Social Studies",
+      "English",
+      "Telugu",
+      "Hindi"
+    ]
+  };
+
+  // Mobile menu
+  const menuButton = document.getElementById("menuButton");
+
+  if (menuButton) {
+    menuButton.addEventListener("click", () => {
+      const sections = document.querySelector(".features");
+
+      if (sections) {
+        sections.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+    });
+  }
+
+  // Navigation interactions
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+      const target = document.querySelector(
+        link.getAttribute("href")
+      );
+
+      if (target) {
+        event.preventDefault();
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+    });
+  });
+
+  // Network status
+  function updateConnectionStatus() {
+    const online = navigator.onLine;
+
+    document.documentElement.dataset.connection =
+      online ? "online" : "offline";
+
+    console.info(
+      online
+        ? "Vruksham AI: Online"
+        : "Vruksham AI: Offline"
+    );
+  }
+
+  window.addEventListener("online", updateConnectionStatus);
+  window.addEventListener("offline", updateConnectionStatus);
+
+  updateConnectionStatus();
+
+  // Application information
+  window.VrukshamAI = {
+    config: APP,
+
+    getSubjects() {
+      return [...APP.subjects];
+    },
+
+    getConnectionStatus() {
+      return navigator.onLine ? "online" : "offline";
+    },
+
+    getAppName() {
+      return APP.name;
+    }
+  };
+
+  console.info("Vruksham AI initialized successfully.");
+
+});
