@@ -90,7 +90,18 @@ document.addEventListener("DOMContentLoaded", () => {
       return APP.name;
     }
   };
-
+// Register offline service worker
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => {
+        console.info("Vruksham AI offline support registered.");
+      })
+      .catch(error => {
+        console.error("Service worker registration failed:", error);
+      });
+  });
+}
   console.info("Vruksham AI initialized successfully.");
 
 });
