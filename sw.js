@@ -1,7 +1,7 @@
 
 "use strict";
 
-const CACHE_NAME = "vruksham-ai-v1";
+const CACHE_NAME = "vruksham-ai-v2";
 
 const APP_FILES = [
   "./",
